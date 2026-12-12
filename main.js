@@ -28,3 +28,14 @@ const findByCity = (city) => {
 console.log("Jäseniä yhteensä:", countMembers());   // Jäseniä yhteensä: 6
 // tulostaa taulukon Oulun jäsenistä: [{ … Aino … }, { … Sara … }]
 console.log("Oulussa:", findByCity("Oulu"));
+
+// members tulee data.js:stä (6 jäsentä)
+const newList = addMember(members, { id: 7, firstName: "Veera", city: "Kemi", birthYear: 2008, paid: false });
+// uudessa listassa 7, alkuperäisessä edelleen 6
+console.log(newList.length, members.length);     // 7 6
+// ilman jäsentä 2 jää 5 (members on yhä 6)
+console.log(removeMember(members, 2).length);    // 5
+
+console.log(stats(members));
+
+console.log(members);
